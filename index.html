@@ -4,7 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>App Piscina</title>
+
+  <!-- Configuración PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <style>
     * {
       box-sizing: border-box;
@@ -27,10 +35,23 @@
     }
   </style>
 </head>
+
 <body>
   <iframe
     src="https://script.google.com/macros/s/AKfycbxXrcK1RiXlu1kQ6UWpBVhSGA-X08_r1vPouEcIm_ih_Qxq6CRWbK6P5G-BntRDULl9XA/exec"
     allow="fullscreen">
   </iframe>
+
+  <!-- Registro del Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .catch(error => {
+            console.error('Error registrando Service Worker:', error);
+          });
+      });
+    }
+  </script>
 </body>
 </html>
